@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Boost Rank Valorant by Phatchuu</title>
+
+    <!-- ฟอนต์เว็บไซต์ -->
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Metal+Mania&family=Orbitron:wght@400;600;700;900&display=swap"
+          rel="stylesheet">
+
+    <!-- เชื่อมไฟล์ตกแต่งเว็บไซต์ -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- ระบบอ่านข้อมูล Google Sheets -->
+    <script src="https://www.gstatic.com/charts/loader.js" defer></script>
+
+    <!-- เชื่อมไฟล์คำนวณราคา -->
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- เอฟเฟกต์พื้นหลัง -->
+    <div class="ambient-light"></div>
+
+    <main class="container">
+
+        <!-- โลโก้ร้าน เปลี่ยนรูปได้ที่ไฟล์ logo.png -->
+        <header class="header">
+            <img src="./logo.png"
+                 alt="Boost Rank Valorant by Phatchuu"
+                 class="shop-logo"
+                 onerror="this.hidden=true; document.getElementById('shop-name').hidden=false">
+
+            <h1 id="shop-name" class="shop-name" hidden>
+                BOOST RANK VALORANT BY PHATCHUU
+            </h1>
+        </header>
+
+        <!-- กล่องคำนวณราคา -->
+        <section class="calculator">
+
+            <h2 class="section-title">RANK CALCULATOR</h2>
+
+            <p class="subtitle">
+                เลือกแรงค์ที่ต้องการเพื่อเช็กราคา
+            </p>
+
+            <div class="rank-selection">
+
+                <!-- แรงค์ปัจจุบัน -->
+                <div class="rank-card" id="current-card">
+
+                    <label for="current-rank">
+                        แรงค์ปัจจุบัน
+                    </label>
+
+                    <div class="rank-visual">
+                        <img id="current-icon"
+                             class="rank-icon"
+                             alt=""
+                             hidden>
+
+                        <span id="current-fallback"
+                              class="rank-fallback">—</span>
+                    </div>
+
+                    <h3 id="current-name">-</h3>
+
+                    <select id="current-rank" disabled></select>
+
+                </div>
+
+                <div class="arrow">➜</div>
+
+                <!-- แรงค์ปลายทาง -->
+                <div class="rank-card" id="target-card">
+
+                    <label for="target-rank">
+                        แรงค์ที่ต้องการ
+                    </label>
+
+                    <div class="rank-visual">
+                        <img id="target-icon"
+                             class="rank-icon"
+                             alt=""
+                             hidden>
+
+                        <span id="target-fallback"
+                              class="rank-fallback">—</span>
+                    </div>
+
+                    <h3 id="target-name">-</h3>
+
+                    <select id="target-rank" disabled></select>
+
+                </div>
+
+            </div>
+
+            <!-- สถานะการโหลดราคาจาก Google Sheets -->
+            <p id="sheet-status" role="status">
+                กำลังโหลดราคาล่าสุด...
+            </p>
+
+            <!-- แสดงราคาแต่ละขั้น -->
+            <section class="price-details">
+
+                <div class="details-heading">
+                    <h3>รายละเอียดราคา</h3>
+                    <span id="step-count">0 ขั้น</span>
+                </div>
+
+                <div id="price-list"></div>
+
+                <!-- ราคารวม -->
+                <div class="total-section">
+
+                    <p>ราคารวมทั้งหมด</p>
+
+                    <div id="total-price">—</div>
+
+                    <span class="price-caption">
+                        ราคาประเมินก่อนส่วนลด
+                    </span>
+
+                </div>
+
+                <!-- แสดงเมื่อเลือกมากกว่า 4 ขั้น -->
+                <div id="discount-message"
+                     class="discount-message"
+                     hidden>
+                </div>
+
+            </section>
+
+            <!-- ปุ่มติดต่อร้าน -->
+            <a id="contact-button"
+               href="https://discord.gg/twYHKVTC"
+               class="contact-button"
+               target="_blank"
+               rel="noopener noreferrer">
+                ติดต่อบูสแรงค์
+            </a>
+
+            <!-- ข้อความเงื่อนไขจาก Google Sheets -->
+            <p id="notice" class="notice">
+                กรณี ELO ไม่ดี อาจมีส่วนต่างเล็กน้อย
+                และใช้เวลานานขึ้น
+            </p>
+
+        </section>
+
+        <footer>
+            © Boost Rank Valorant by Phatchuu
+        </footer>
+
+    </main>
+
+</body>
+</html>
