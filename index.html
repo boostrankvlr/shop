@@ -1,0 +1,720 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOOST RANK BY PHATCHUU</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:smooth}
+
+body{
+ background:#090512;
+ color:white;
+ font-family:'Kanit',sans-serif;
+ overflow-x:hidden;
+}
+
+:root{
+ --pink:#f47bfa;
+ --purple:#a65bff;
+ --cyan:#74f5ff;
+ --dark:#10091d;
+}
+
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-2;
+ background:
+ radial-gradient(ellipse at 15% 20%,#a32aff40,transparent 40%),
+ radial-gradient(ellipse at 90% 65%,#f02bc535,transparent 40%),
+ #090512;
+}
+
+header{
+ height:75px;
+ padding:0 7%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ background:#10091def;
+ border-bottom:1px solid #c15bff66;
+ position:sticky;
+ top:0;
+ z-index:10;
+ backdrop-filter:blur(15px);
+}
+
+.logo-text{
+ font-family:Orbitron,sans-serif;
+ color:#f3a0ff;
+ font-weight:900;
+ font-size:18px;
+ text-shadow:0 0 15px #ce3cff;
+}
+
+nav a{
+ color:#eee;
+ text-decoration:none;
+ margin-left:24px;
+ font-size:14px;
+ transition:.3s;
+}
+
+nav a:hover{color:var(--pink)}
+
+.hero{
+ max-width:1250px;
+ margin:35px auto 0;
+ padding:20px;
+}
+
+.hero-box{
+ min-height:490px;
+ border:1px solid #b94aff88;
+ border-radius:22px;
+ overflow:hidden;
+ position:relative;
+ display:flex;
+ align-items:center;
+ background:
+ linear-gradient(90deg,#10051def 5%,#16071bba 45%,#16071b22 100%),
+ url('IMG_8464.jpeg') center 40%/cover;
+ box-shadow:0 0 35px #a52cff35;
+}
+
+.hero-content{
+ padding:50px;
+ position:relative;
+ z-index:2;
+ max-width:680px;
+}
+
+.eyebrow{
+ color:var(--cyan);
+ letter-spacing:5px;
+ font-size:12px;
+}
+
+.hero h1{
+ font-family:Orbitron,sans-serif;
+ font-size:clamp(38px,7vw,76px);
+ font-weight:900;
+ font-style:italic;
+ line-height:1.2;
+ margin:20px 0 10px;
+ color:#f6a5ff;
+ text-shadow:0 0 15px #bd31ff,0 0 45px #bd31ff;
+}
+
+.hero h2{
+ font-size:24px;
+ color:white;
+ letter-spacing:3px;
+}
+
+.hero p{
+ color:#e0cce9;
+ margin-top:15px;
+ line-height:1.9;
+}
+
+.hero-button{
+ display:inline-block;
+ margin-top:25px;
+ padding:13px 28px;
+ border-radius:30px;
+ background:linear-gradient(100deg,#9135ec,#ed57d6);
+ color:white;
+ text-decoration:none;
+ font-weight:700;
+ box-shadow:0 0 25px #c43cff88;
+ transition:.3s;
+}
+
+.hero-button:hover{transform:scale(1.06)}
+
+.butterfly{
+ position:absolute;
+ color:#a9faff;
+ text-shadow:0 0 12px #72eaff,0 0 25px #c14bff;
+ animation:fly 5s ease-in-out infinite;
+ pointer-events:none;
+}
+
+.b1{right:12%;top:12%;font-size:38px}
+.b2{right:30%;bottom:20%;font-size:23px;animation-delay:1s}
+.b3{left:50%;top:10%;font-size:18px;animation-delay:2s}
+
+@keyframes fly{
+ 0%,100%{transform:translateY(0) rotate(-12deg)}
+ 50%{transform:translateY(-25px) rotate(15deg)}
+}
+
+.brand{
+ max-width:1000px;
+ margin:35px auto;
+ padding:0 20px;
+}
+
+.brand img{
+ width:100%;
+ height:auto;
+ filter:drop-shadow(0 0 20px #bd38ff77);
+}
+
+.section{
+ text-align:center;
+ margin:60px 15px 30px;
+}
+
+.section small{
+ color:var(--cyan);
+ letter-spacing:5px;
+}
+
+.section h2{
+ font-family:Orbitron,sans-serif;
+ color:#efa5ff;
+ font-size:clamp(25px,4vw,38px);
+ margin-top:12px;
+ text-shadow:0 0 20px #a52cff;
+}
+
+.section p{
+ color:#bcaacb;
+ margin-top:10px;
+}
+
+/* RANK CARDS */
+
+.rank-container{
+ width:90%;
+ max-width:1100px;
+ margin:auto;
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:18px;
+}
+
+.card{
+ --glow:#d88aff;
+ padding:22px;
+ border-radius:16px;
+ border:1px solid #b44cff88;
+ background:linear-gradient(135deg,#281039,#11091e 75%);
+ box-shadow:0 0 18px #9c35e522;
+ transition:.35s;
+ position:relative;
+ overflow:hidden;
+}
+
+.card:nth-child(1){--glow:#c5c5d5}
+.card:nth-child(2){--glow:#c68a58}
+.card:nth-child(3){--glow:#dce5f5}
+.card:nth-child(4){--glow:#ffd45c}
+.card:nth-child(5){--glow:#70e9e5}
+.card:nth-child(6){--glow:#bb91ff}
+.card:nth-child(7){--glow:#65e7ad}
+.card:nth-child(8){--glow:#ff638f}
+
+.card:before{
+ content:"✦   ✧   ✦   ✧";
+ position:absolute;
+ right:12px;
+ bottom:12px;
+ color:#f3b5ff;
+ opacity:.5;
+ letter-spacing:9px;
+ animation:twinkle 2s infinite alternate;
+ pointer-events:none;
+}
+
+.card:hover{
+ transform:translateY(-7px);
+ border-color:var(--glow);
+ box-shadow:0 0 28px var(--glow),inset 0 0 20px #a52cff20;
+}
+
+/* RANK LOGO */
+
+.rank-head{
+ display:flex;
+ align-items:center;
+ gap:17px;
+ margin-bottom:18px;
+ position:relative;
+ z-index:1;
+}
+
+.rank-head h3{
+ margin:0;
+ font-size:23px;
+ letter-spacing:1px;
+ color:#f1a1ff;
+ text-shadow:0 0 10px var(--glow);
+}
+
+.rank-icon{
+ width:76px;
+ height:76px;
+ object-fit:contain;
+ filter:
+ drop-shadow(0 0 7px var(--glow))
+ drop-shadow(0 0 17px var(--glow));
+ animation:rankGlow 2.5s ease-in-out infinite;
+ transition:.3s;
+}
+
+.card:hover .rank-icon{
+ transform:scale(1.16) rotate(5deg);
+}
+
+@keyframes rankGlow{
+ 0%,100%{
+  transform:scale(1);
+  filter:drop-shadow(0 0 6px var(--glow));
+ }
+ 50%{
+  transform:scale(1.10);
+  filter:
+  drop-shadow(0 0 15px var(--glow))
+  drop-shadow(0 0 25px var(--glow));
+ }
+}
+
+.prices{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:9px;
+ position:relative;
+ z-index:1;
+}
+
+.price{
+ background:#090512;
+ border:1px solid #8640ba;
+ border-radius:10px;
+ text-align:center;
+ padding:13px 3px;
+ transition:.3s;
+}
+
+.price:hover{
+ background:#67218b;
+ box-shadow:0 0 15px #df68ff;
+ transform:scale(1.05);
+}
+
+.price span{
+ display:block;
+ font-size:12px;
+ color:#cdb8db;
+ margin-bottom:6px;
+}
+
+.price strong{
+ font-size:22px;
+ color:#ffa2f3;
+ text-shadow:0 0 10px #e84cff;
+}
+
+/* RADIANT */
+
+.radiant{
+ --glow:#fff0a0;
+ width:90%;
+ max-width:1100px;
+ margin:25px auto;
+ padding:25px;
+ text-align:center;
+ border:1px solid #e39aff;
+ border-radius:16px;
+ background:linear-gradient(120deg,#48136a,#170b2b);
+ box-shadow:0 0 25px #cc3cff44;
+ position:relative;
+ overflow:hidden;
+}
+
+.radiant h2{
+ font-family:Orbitron,sans-serif;
+ color:#ffd0ff;
+ font-size:28px;
+}
+
+.radiant p{
+ color:#d9c5e9;
+ margin-top:10px;
+}
+
+.radiant-icon{
+ width:110px;
+ height:110px;
+ object-fit:contain;
+ display:block;
+ margin:0 auto 10px;
+ filter:
+ drop-shadow(0 0 12px #fff0a0)
+ drop-shadow(0 0 30px #ffcc48);
+ animation:radiantGlow 2s ease-in-out infinite;
+}
+
+@keyframes radiantGlow{
+ 0%,100%{transform:scale(1) rotate(-3deg)}
+ 50%{transform:scale(1.12) rotate(3deg)}
+}
+
+/* GALLERY */
+
+.gallery{
+ width:90%;
+ max-width:1100px;
+ margin:40px auto;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:15px;
+}
+
+.gallery img{
+ width:100%;
+ height:260px;
+ object-fit:cover;
+ border-radius:15px;
+ border:1px solid #a94aff;
+ box-shadow:0 0 18px #a52cff44;
+ transition:.35s;
+}
+
+.gallery img:hover{
+ transform:scale(1.02);
+ box-shadow:0 0 30px #e13cff99;
+}
+
+/* CONTACT */
+
+.contact{
+ text-align:center;
+ margin-top:70px;
+ padding:55px 20px;
+ background:linear-gradient(130deg,#321047,#10071b);
+ border-top:1px solid #d45aff;
+}
+
+.contact h2{
+ font-family:Orbitron,sans-serif;
+ color:#f2a6ff;
+ font-size:clamp(23px,4vw,34px);
+}
+
+.contact p{
+ color:#d4c0df;
+ margin:15px 0 25px;
+}
+
+.contact a{
+ display:inline-block;
+ background:linear-gradient(100deg,#9235e8,#ee4ed1);
+ color:white;
+ text-decoration:none;
+ padding:15px 32px;
+ border-radius:35px;
+ font-weight:800;
+ box-shadow:0 0 25px #d13cff88;
+ transition:.3s;
+}
+
+.contact a:hover{transform:scale(1.08)}
+
+footer{
+ text-align:center;
+ padding:22px;
+ color:#9e83b3;
+ font-size:12px;
+}
+
+/* FALLING BUTTERFLIES */
+
+@keyframes fall{
+ to{
+  transform:translateY(110vh) rotate(360deg);
+  opacity:0;
+ }
+}
+
+@media(max-width:650px){
+ header{
+  padding:0 5%;
+  height:65px;
+ }
+ .logo-text{font-size:13px}
+ nav a{
+  font-size:12px;
+  margin-left:10px;
+ }
+ .hero-box{
+  min-height:440px;
+  background-position:60% center;
+ }
+ .hero-content{padding:25px}
+ .hero h2{font-size:18px}
+ .rank-container{grid-template-columns:1fr}
+ .rank-icon{width:65px;height:65px}
+ .rank-head h3{font-size:19px}
+ .gallery{grid-template-columns:1fr}
+ .gallery img{height:230px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo-text">✦ PHATCHUU</div>
+ <nav>
+  <a href="#price">PRICE</a>
+  <a href="#gallery">GALLERY</a>
+  <a href="#contact">CONTACT</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <div class="hero-box">
+  <div class="hero-content">
+   <div class="eyebrow">VALORANT BOOSTING SERVICE</div>
+   <h1>BOOST RANK</h1>
+   <h2>BY PHATCHUU</h2>
+   <p>
+    LET YOUR RANK BLOOM<br>
+    บริการรับบูสแรงค์ VALORANT<br>
+    ✦ FAST • PROFESSIONAL • CAREFULLY ✦
+   </p>
+   <a href="#price" class="hero-button">EXPLORE PRICE ✦</a>
+  </div>
+  <div class="butterfly b1">🦋</div>
+  <div class="butterfly b2">🦋</div>
+  <div class="butterfly b3">✧</div>
+ </div>
+</section>
+
+<div class="brand">
+ <img src="BC75869A-A880-4691-8CFD-8D7221E98F19.jpeg"
+ alt="BOOST RANK BY PHATCHUU">
+</div>
+
+<section class="section" id="price">
+ <small>CHOOSE YOUR DESTINY</small>
+ <h2>✦ RANK PRICE LIST ✦</h2>
+ <p>SELECT YOUR RANK AND LET'S RANK UP</p>
+</section>
+
+<main class="rank-container">
+
+ <!-- IRON -->
+ <div class="card">
+  <div class="rank-head">
+   <img class="rank-icon"
+   src="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/3/largeicon.png"
+   alt="Iron Rank">
+   <h3>01. IRON</h3>
+  </div>
+  <div class="prices">
+   <div class="price"><span>IRON I</span><strong>25 ฿</strong></div>
+   <div class="price"><span>IRON II</span><strong>30 ฿</strong></div>
+   <div class="price"><span>IRON III</span><strong>35 ฿</strong></div>
+  </div>
+ </div>
+
+ <!-- BRONZE -->
+ <div class="card">
+  <div class="rank-head">
+   <img class="rank-icon"
+   src="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/6/largeicon.png"
+   alt="Bronze Rank">
+   <h3>02. BRONZE</h3>
+  </div>
+  <div class="prices">
+   <div class="price"><span>BRONZE I</span><strong>40 ฿</strong></div>
+   <div class="price"><span>BRONZE II</span><strong>45 ฿</strong></div>
+   <div class="price"><span>BRONZE III</span><strong>60 ฿</strong></div>
+  </div>
+ </div>
+
+ <!-- SILVER -->
+ <div class="card">
+  <div class="rank-head">
+   <img class="rank-icon"
+   src="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/9/largeicon.png"
+   alt="Silver Rank">
+   <h3>03. SILVER</h3>
+  </div>
+  <div class="prices">
+   <div class="price"><span>SILVER I</span><strong>65 ฿</strong></div>
+   <div class="price"><span>SILVER II</span><strong>70 ฿</strong></div>
+   <div class="price"><span>SILVER III</span><strong>75 ฿</strong></div>
+  </div>
+ </div>
+
+ <!-- GOLD -->
+ <div class="card">
+  <div class="rank-head">
+   <img class="rank-icon"
+   src="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/12/largeicon.png"
+   alt="Gold Rank">
+   <h3>04. GOLD</h3>
+  </div>
+  <div class="prices">
+   <div class="price"><span>GOLD I</span><strong>80 ฿</strong></div>
+   <div class="price"><span>GOLD II</span><strong>85 ฿</strong></div>
+   <div class="price"><span>GOLD III</span><strong>90 ฿</strong></div>
+  </div>
+ </div>
+
+ <!-- PLATINUM -->
+ <div class="card">
+  <div class="rank-head">
+   <img class="rank-icon"
+   src="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/15/largeicon.png"
+   alt="Platinum Rank">
+   <h3>05. PLATINUM</h3>
+  </div>
+  <div class="prices">
+   <div class="price"><span>PLAT I</span><strong>95 ฿</strong></div>
+   <div class="price"><span>PLAT II</span><strong>105 ฿</strong></div>
+   <div class="price"><span>PLAT III</span><strong>115 ฿</strong></div>
+  </div>
+ </div>
+
+ <!-- DIAMOND -->
+ <div class="card">
+  <div class="rank-head">
+   <img class="rank-icon"
+   src="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/18/largeicon.png"
+   alt="Diamond Rank">
+   <h3>06. DIAMOND</h3>
+  </div>
+  <div class="prices">
+   <div class="price"><span>DIAMOND I</span><strong>150 ฿</strong></div>
+   <div class="price"><span>DIAMOND II</span><strong>200 ฿</strong></div>
+   <div class="price"><span>DIAMOND III</span><strong>250 ฿</strong></div>
+  </div>
+ </div>
+
+ <!-- ASCENDANT -->
+ <div class="card">
+  <div class="rank-head">
+   <img class="rank-icon"
+   src="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/21/largeicon.png"
+   alt="Ascendant Rank">
+   <h3>07. ASCENDANT</h3>
+  </div>
+  <div class="prices">
+   <div class="price"><span>ASC I</span><strong>300 ฿</strong></div>
+   <div class="price"><span>ASC II</span><strong>350 ฿</strong></div>
+   <div class="price"><span>ASC III</span><strong>400 ฿</strong></div>
+  </div>
+ </div>
+
+ <!-- IMMORTAL -->
+ <div class="card">
+  <div class="rank-head">
+   <img class="rank-icon"
+   src="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/24/largeicon.png"
+   alt="Immortal Rank">
+   <h3>08. IMMORTAL</h3>
+  </div>
+  <div class="prices">
+   <div class="price"><span>IMMO I</span><strong>400 ฿</strong></div>
+   <div class="price"><span>IMMO II</span><strong>500 ฿</strong></div>
+   <div class="price"><span>IMMO III</span><strong>600 ฿</strong></div>
+  </div>
+ </div>
+
+</main>
+
+<!-- RADIANT -->
+
+<div class="radiant">
+ <img class="radiant-icon"
+ src="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/27/largeicon.png"
+ alt="Radiant Rank">
+ <h2>✦ RADIANT ✦</h2>
+ <p>ราคาพิเศษ สอบถามรายละเอียดเพิ่มเติม</p>
+</div>
+
+<!-- GALLERY -->
+
+<section class="section" id="gallery">
+ <small>ENTER THE WORLD OF VALORANT</small>
+ <h2>OUR UNIVERSE</h2>
+ <p>LET THE BUTTERFLIES LEAD THE WAY 🦋</p>
+</section>
+
+<div class="gallery">
+ <img src="IMG_8465.jpeg" alt="Clove butterfly">
+ <img src="8A1AF0F9-9C4E-491C-82C1-6F491ACFBC51.webp"
+ alt="Valorant agents">
+</div>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+ <h2>READY TO RANK UP?</h2>
+ <p>LET'S MAKE YOUR NEXT RANK A REALITY</p>
+ <a href="https://discord.gg/twYHKVTC" target="_blank">
+  ✦ CONTACT BOOST RANK ✦
+ </a>
+</section>
+
+<footer>
+ BOOST RANK BY PHATCHUU © 2026
+ <br>VALORANT INSPIRED DESIGN
+</footer>
+
+<!-- BUTTERFLY ANIMATION -->
+
+<script>
+function butterfly(){
+ const b=document.createElement('div');
+
+ b.textContent='🦋';
+
+ b.style.cssText=`
+ position:fixed;
+ left:${Math.random()*100}%;
+ top:-35px;
+ font-size:${14+Math.random()*15}px;
+ z-index:20;
+ pointer-events:none;
+ filter:drop-shadow(0 0 8px #b8faff);
+ animation:fall ${6+Math.random()*5}s linear forwards;
+ `;
+
+ document.body.appendChild(b);
+
+ setTimeout(()=>b.remove(),11000);
+}
+
+const style=document.createElement('style');
+
+style.textContent=`
+@keyframes fall{
+ to{
+  transform:translateY(110vh) rotate(360deg);
+  opacity:0;
+ }
+}`;
+
+document.head.appendChild(style);
+
+setInterval(butterfly,1400);
+</script>
+
+</body>
+</html>
